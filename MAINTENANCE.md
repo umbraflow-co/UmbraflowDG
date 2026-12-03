@@ -10,7 +10,7 @@ No install step, just Node 18 or newer. The script reads the source files and fa
 
 ## Things that are copied in more than one place
 
-- **GMod color tokens.** `Menu.css`, `Workshop.css` and `Creations.css` each carry the full `:root` block. `loading.css` and `awesomium_global.css` carry a smaller subset because they load in their own documents. Change a color in all of them at once. The check compares every copy against `Menu.css`.
+- **GMod color tokens.** `Menu.css`, `Workshop.css` and `Creations.css` each carry the full `:root` block. `awesomium_global.css` carries a smaller subset because it loads in its own documents. Change a color in all of them at once. The check compares every copy against `Menu.css`.
 - **Server list row height.** The virtual scroll assumes 22px rows in `Servers.css`, `control.Servers.js` and twice in `template/servers.html`. Change all four or the list jumps while you scroll.
 - **Version number.** Every GMod file header and the console banner in `control.Menu.js` should say the same version. The Discord theme has its own version in its `@version` header.
 
@@ -51,4 +51,4 @@ For UmbraMotion, every selector lives in `UmbraMotion/modules.ts`. Its README li
 ## Before a release, by hand
 
 - Discord: switch between Light and Dark. Open a context menu, a modal, a profile (including the profile editor's save bar), and the emoji picker. Then open the areas with their own layout: settings, the friends page, a forum channel in gallery view, a thread, and a voice call with the Voice Connected box showing.
-- GMod: open the main menu, the server browser (select a server, try a passworded one), the recent-servers flyout, and a loading screen. Turn on `net_graph 1` in a game.
+- GMod: open the main menu, the server browser (select a server, try a passworded one), and the recent-servers flyout. Turn on `net_graph 1` in a game.

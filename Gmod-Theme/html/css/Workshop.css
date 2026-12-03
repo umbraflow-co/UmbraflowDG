@@ -123,7 +123,8 @@ workshopicon.disabled disabled {
 
 workshopicon controls {
     z-index: 10;
-    bottom: -32px;
+    /* Past the ~40px button strip, so no edge peeks out (Facepunch's fix, dc0e5fcd0). */
+    bottom: -64px;
     transition: bottom var(--dur) var(--ease-out) 0ms;
 }
 

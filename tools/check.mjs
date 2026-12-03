@@ -79,9 +79,9 @@ const GM = "Gmod-Theme/html/";
 const menuCss = read(`${GM}css/menu/Menu.css`);
 const canonical = rootTokens(menuCss);
 
-// Menu, Workshop and Creations each carry the full token block. Loading and
-// the global sheet load in their own documents and carry a subset.
-for (const file of ["css/Workshop.css", "css/creations/Creations.css", "loading.css", "awesomium_global.css"]) {
+// Menu, Workshop and Creations each carry the full token block. The global
+// sheet loads in its own documents and carries a subset.
+for (const file of ["css/Workshop.css", "css/creations/Creations.css", "awesomium_global.css"]) {
     const tokens = rootTokens(read(GM + file));
     const drift = [...tokens].filter(([k, v]) => canonical.has(k) && canonical.get(k) !== v).map(([k, v]) => `${k}: ${v} (Menu.css: ${canonical.get(k)})`);
     const extra = [...tokens.keys()].filter(k => !canonical.has(k));
@@ -95,7 +95,7 @@ for (const file of ["css/Workshop.css", "css/creations/Creations.css"]) {
 }
 
 // Standalone documents can't borrow Menu.css's :root.
-for (const file of ["loading.css", "awesomium_global.css"]) {
+for (const file of ["awesomium_global.css"]) {
     const css = read(GM + file);
     const declared = declaredVars(css);
     const missing = [...usedVars(css)].filter(v => !declared.has(v));
@@ -114,7 +114,7 @@ for (const file of ["loading.css", "awesomium_global.css"]) {
 // Header versions and license wording.
 {
     const files = [
-        "awesomium_global.css", "loading.css", "menu.html",
+        "awesomium_global.css", "menu.html",
         "css/Workshop.css", "css/creations/Creations.css",
         "css/menu/Menu.css", "css/menu/NavBar.css", "css/menu/NewGame.css", "css/menu/PageOptions.css", "css/menu/Servers.css",
         "js/menu/control.Menu.js", "js/menu/control.Servers.js"
@@ -159,7 +159,7 @@ for (const file of ["loading.css", "awesomium_global.css"]) {
         .map(f => f.match(/font-weight:\s*([\d ]+);/)?.[1]).sort().join(",");
     check("GMod: umbraflow.css maps 400-600 to one face and 700 to another, as woff2 data URIs", weights === "400 600,700", `found ${weights || "none"}`);
 
-    for (const file of ["css/menu/Menu.css", "css/Workshop.css", "css/creations/Creations.css", "loading.css"]) {
+    for (const file of ["css/menu/Menu.css", "css/Workshop.css", "css/creations/Creations.css"]) {
         const url = read(GM + file).match(/^@import url\("([^"]+umbraflow\.css)"\);/m)?.[1];
         const resolves = !!url && join(GM, dirname(file), url) === join(GM, "fonts/umbraflow/umbraflow.css");
         check(`GMod: ${file} imports fonts/umbraflow/umbraflow.css`, resolves, url ?? "no @import");
@@ -273,11 +273,6 @@ for (const file of ["loading.css", "awesomium_global.css"]) {
     check("GMod: engine-facing menu functions are all defined", !missing.length, missing.join(", "));
 }
 
-{
-    const html = read(`${GM}loading.html`);
-    const missing = ["GameDetails", "DownloadingFile", "SetStatusChanged"].filter(fn => !html.includes(`function ${fn}(`));
-    check("GMod: loading screen implements the engine callbacks", !missing.length, missing.join(", "));
-}
 
 // ---------------------------------------------------------------- UmbraMotion
 

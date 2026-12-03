@@ -7,7 +7,7 @@ Themes for Discord and Garry's Mod, plus a Vencord plugin that animates Discord.
 | Platform | What it does |
 |----------|----------------|
 | Discord | Restyles the whole client: colors, type and layout across chat, lists, settings, forums and voice calls. One file that follows Discord's Light and Dark setting. |
-| Garry's Mod | Themes the main menu, loading screen, VGUI scheme (console, dialogs, spawnmenu), and custom logos. |
+| Garry's Mod | Themes the main menu, VGUI scheme (console, dialogs, spawnmenu), and chat box. |
 | UmbraMotion | A Vencord plugin that animates Discord's UI: menus, modals, popouts, tooltips, messages and more, each spot configurable on its own. |
 
 ---
@@ -131,21 +131,15 @@ Works fine with or without the Umbraflow theme. They don't touch each other.
 
 ## Garry's Mod
 
-The `Gmod-Theme/` folder mirrors your `garrysmod` directory. It has the main menu, loading screen, VGUI scheme (`resource/SourceScheme.res`), chat box font, custom logos, and a hover sound for the menu buttons.
+The `Gmod-Theme/` folder mirrors your `garrysmod` directory. It has the main menu, VGUI scheme (`resource/SourceScheme.res`), chat box font, and a hover sound for the menu buttons.
 
 ### Requires Chromium
 
-Garry's Mod draws its menu with an embedded browser, and this theme leans on modern CSS (blur, variables, transitions) that only work on GMod's newer **Chromium** engine. On the old Awesomium engine the menu comes out broken and unstyled, so you have to put GMod on a Chromium branch before the theme will look right. It's a one-time Steam setting:
+Garry's Mod draws its menu with an embedded browser, and this theme leans on modern CSS (blur, variables, transitions) that only work on GMod's newer **Chromium** engine. On the old Awesomium engine the menu comes out broken and unstyled.
 
-1. In Steam, right-click **Garry's Mod** → **Properties**.
-2. Open the **Betas** tab.
-3. In the beta dropdown, pick one:
-   - **`x86-64`** — the 64-bit build, which runs Chromium by default. Go with this one unless you have a reason not to.
-   - **`chromium`** — the 32-bit build with Chromium swapped in.
-4. Close the window and let Steam download the update.
-5. Launch Garry's Mod once so it's running on Chromium, then install the theme below.
+The **Default Public Version** now ships the 64-bit client with Chromium, so no beta is needed. Launch it with **Play Garry's Mod (64-bit)**. The old `x86-64` and `chromium` betas are obsolete and Facepunch is removing them; if you're still on one, switch back to the Default Public Version under Properties → **Betas**.
 
-No beta code is needed, both branches are public. If the menu ever shows up plain or half-styled, you're still on Awesomium and haven't switched branches yet.
+If the menu ever shows up plain or half-styled, you're running the 32-bit client on the old engine. Launch the 64-bit option instead.
 
 ### Install
 
@@ -170,7 +164,7 @@ This applies on every server, to any addon that uses Roboto. Verifying the game 
 
 The theme ships its own fonts for the menu, console and dialogs, so Windows and Linux use the same ones. On Linux you can run GMod two ways.
 
-**Native.** Stay on the `x86-64` branch and turn off Steam Play for Garry's Mod (Properties → Compatibility). For video playback and a newer in-game browser, use [GModPatchTool](https://github.com/solsticegamestudios/GModPatchTool). It patches the stock menu files and checks them before it does, so the order matters:
+**Native.** The 64-bit Linux client is on the `dev` beta for now. Switch to it and turn off Steam Play for Garry's Mod (Properties → Compatibility). For video playback and a newer in-game browser, use [GModPatchTool](https://github.com/solsticegamestudios/GModPatchTool). It patches the stock menu files and checks them before it does, so the order matters:
 
 1. Verify the game files in Steam, so the menu files are stock again.
 2. Run GModPatchTool.
